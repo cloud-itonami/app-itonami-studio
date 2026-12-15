@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-studio-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiStudio",
+  "ontologySha256": "e177270be32bf7067abd3405234938e2c0ad4ddb2fc0d9e4ed2fe75c7f79cbea",
+  "ontologyMetadataSha256": "e43864ac890f428150f835325c45d96019c3ba78134cd8515d5f5f153946e8b7",
+  "sdkTreeSha256": "9dac01402edd83b34642f2dd9d54543480cc06f495d5ea0d9e67ec2f0e8328d0",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "72b54926cc64b8cf18c764eb86be78417800481f47c05021f3ad41cf7d22f967"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "70d8411ac0feac95663db32f5276aae061bc6c94c2bd02f73fe359f4b7ce7dd6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a7eb3a0afff2aba97157de83083489b26830c2d8cf64d4a3c228abec4c8af95a"
+    },
+    {
+      "path": "sdk/ontology/actions/addAppCard.ts",
+      "sha256": "1c591c5b490b7759ebea0adef2c1174ec93f78ec556d0d9869321c7d17c1bed4"
+    },
+    {
+      "path": "sdk/ontology/actions/flagOutputStale.ts",
+      "sha256": "6f728fa6a02adb17fe00d05f81fc3018f9fd5e8bb11e1263580d069257e4609a"
+    },
+    {
+      "path": "sdk/ontology/actions/markCardInactive.ts",
+      "sha256": "7d9e006fd1e31ee94234515e16707d5f2b74308795ee0eb7e70f068b2f6886d9"
+    },
+    {
+      "path": "sdk/ontology/actions/pinDependencySha.ts",
+      "sha256": "ab3c086a15c39241b895df82f8f56b0239997a6fca48fd2e7f556944c70b9bff"
+    },
+    {
+      "path": "sdk/ontology/actions/runStalenessTest.ts",
+      "sha256": "bf8329f2d923ebf4c067703819ce7893f0ea447cce49f815853bd27dbaf66be6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1ef86c99b81c2b9d1672fb0638c408bfea7305169ec0c35d7061c31e7bffe60d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e3c884c6e51802e0797446ec8d1e7610192f41cb0cf0989486b5c998e5847d8d"
+    },
+    {
+      "path": "sdk/ontology/objects/BuildForm.ts",
+      "sha256": "ededb5a9d805594198463043c23b742a37743f6a2307678119d8db51ceefb81a"
+    },
+    {
+      "path": "sdk/ontology/objects/DependencyPin.ts",
+      "sha256": "fcbb59d09b026e3413b169c7392c4d93f9d0c01a5f3b95ccdd93200eb366a2e9"
+    },
+    {
+      "path": "sdk/ontology/objects/GeneratedHtmlOutput.ts",
+      "sha256": "d0fc022b36e1d1408f1d7b9d8064a85404bd0706ff89cbaef2ae210fce51cdd7"
+    },
+    {
+      "path": "sdk/ontology/objects/KamiAppCard.ts",
+      "sha256": "0cf5a076e8962a05356e5c35bc7616e641780e25b6b8798dc5a1c7d7457086d7"
+    },
+    {
+      "path": "sdk/ontology/objects/StalenessTest.ts",
+      "sha256": "69ae1ba7d6f1a3735e1a14786dc98fc19b2b41e851aac28e29c583da9d0d8103"
+    },
+    {
+      "path": "sdk/ontology/objects/StudioPageSource.ts",
+      "sha256": "a1534ae6d893715b1d669a8e43b979c3a6cdd18541fd1793e74ec3eee9d8ddc5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
