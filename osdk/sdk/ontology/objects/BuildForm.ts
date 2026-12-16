@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { StudioPageSource } from './StudioPageSource.js';
 import type { GeneratedHtmlOutput } from './GeneratedHtmlOutput.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,22 +18,34 @@ import type {
 
 export namespace BuildForm {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filePath'
+    | 'formName'
     | 'governanceStatus'
-    | 'invocationCount'
-    | 'outputTarget'
+    | 'isCommitted'
+    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'outputPath'
+    | 'renderFunction'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetOutput: GeneratedHtmlOutput.ObjectSet;
+    readonly outputRecords: GeneratedHtmlOutput.ObjectSet;
+    readonly sourceRecord: $SingleLinkAccessor<StudioPageSource>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,9 +73,9 @@ export namespace BuildForm {
     /**
      *   property status: active
      *
-     *   display name: 'FilePath'
+     *   display name: 'FormName'
      */
-    readonly filePath: $PropType['string'] | undefined;
+    readonly formName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +85,39 @@ export namespace BuildForm {
     /**
      *   property status: active
      *
-     *   display name: 'InvocationCount'
+     *   display name: 'IsCommitted'
      */
-    readonly invocationCount: $PropType['integer'] | undefined;
+    readonly isCommitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputTarget'
+     *   display name: 'LastRunAt'
      */
-    readonly outputTarget: $PropType['string'] | undefined;
+    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutputPath'
+     */
+    readonly outputPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderFunction'
+     */
+    readonly renderFunction: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +160,7 @@ export interface BuildForm extends $ObjectTypeDefinition {
     strictProps: BuildForm.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BuildForm';
-    description: 'A Clojure build form that produces the generated HTML output from the page source.';
+    description: 'A Clojure build form defined in build.cljk that produces the committed public/index.html from the page source. Each form specifies an output target and rendering function.';
     displayName: 'Build Form';
     icon: {
       type: 'blueprint';
@@ -132,18 +169,25 @@ export interface BuildForm extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetOutput: $ObjectMetadata.Link<GeneratedHtmlOutput, true>;
+      outputRecords: $ObjectMetadata.Link<GeneratedHtmlOutput, true>;
+      sourceRecord: $ObjectMetadata.Link<StudioPageSource, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,9 +215,9 @@ export interface BuildForm extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilePath'
+       *   display name: 'FormName'
        */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
+      formName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +227,39 @@ export interface BuildForm extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvocationCount'
+       *   display name: 'IsCommitted'
        */
-      invocationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isCommitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputTarget'
+       *   display name: 'LastRunAt'
        */
-      outputTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutputPath'
+       */
+      outputPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderFunction'
+       */
+      renderFunction: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

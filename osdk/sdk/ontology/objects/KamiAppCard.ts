@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { StudioPageSource } from './StudioPageSource.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +19,7 @@ import type {
 
 export namespace KamiAppCard {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cardLabel'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,6 +27,9 @@ export namespace KamiAppCard {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sortOrder'
     | 'targetUrl'
     | 'updatedAt'
@@ -31,10 +37,18 @@ export namespace KamiAppCard {
     | 'workspaceParam';
 
   export interface Links {
-    readonly sourceFile: StudioPageSource.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceRecords: StudioPageSource.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,6 +91,24 @@ export namespace KamiAppCard {
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +169,8 @@ export interface KamiAppCard extends $ObjectTypeDefinition {
     strictProps: KamiAppCard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KamiAppCard';
-    description: 'A single card entry in the hub page link table, representing one of the kami-app editors or a workspace variant.';
-    displayName: 'App Card';
+    description: 'A link-out card on the Kami Studio hub page pointing to one of the six kami-app-* 3D editors (Modeler, Animator, BIM Editor, CAD, Sculpt, Amenominaka). Vehicle Physics is not a sep';
+    displayName: 'Kami App Card';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +178,26 @@ export interface KamiAppCard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceFile: $ObjectMetadata.Link<StudioPageSource, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceRecords: $ObjectMetadata.Link<StudioPageSource, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +240,24 @@ export interface KamiAppCard extends $ObjectTypeDefinition {
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

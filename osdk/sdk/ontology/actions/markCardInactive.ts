@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace markCardInactive {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     cardLabel: {
       displayName: 'CardLabel';
       multiplicity: false;
@@ -53,6 +59,24 @@ export namespace markCardInactive {
       nullable: true;
       type: 'boolean';
     };
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     sortOrder: {
       displayName: 'SortOrder';
       multiplicity: false;
@@ -86,9 +110,11 @@ export namespace markCardInactive {
   };
 
   /**
-   * Sets isActive to false on a card entry, removing it from the rendered hub page on next build.
+   * Sets the isActive property to false on a KamiAppCard, removing it from the rendered hub page without deleting the record.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly cardLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -102,6 +128,12 @@ export namespace markCardInactive {
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sortOrder?: ActionParam.PrimitiveType<'integer'> | null;
 
@@ -117,7 +149,7 @@ export namespace markCardInactive {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isActive to false on a card entry, removing it from the rendered hub page on next build.
+     * Sets the isActive property to false on a KamiAppCard, removing it from the rendered hub page without deleting the record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: markCardInactive.Params,
@@ -132,12 +164,13 @@ export namespace markCardInactive {
 }
 
 /**
- * Sets isActive to false on a card entry, removing it from the rendered hub page on next build.
+ * Sets the isActive property to false on a KamiAppCard, removing it from the rendered hub page without deleting the record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cardLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -145,6 +178,9 @@ export namespace markCardInactive {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [sortOrder]
  * @param {ActionParam.PrimitiveType<"string">} targetUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +190,7 @@ export namespace markCardInactive {
 export interface markCardInactive extends ActionDefinition<markCardInactive.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'markCardInactive';
-    description: 'Sets isActive to false on a card entry, removing it from the rendered hub page on next build.';
+    description: 'Sets the isActive property to false on a KamiAppCard, removing it from the rendered hub page without deleting the record.';
     displayName: 'Mark Card Inactive';
     modifiedEntities: {
       KamiAppCard: {

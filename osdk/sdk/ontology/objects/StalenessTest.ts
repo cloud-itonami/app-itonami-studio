@@ -17,22 +17,39 @@ import type {
 
 export namespace StalenessTest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'consecutiveFailures'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filePath'
     | 'governanceStatus'
+    | 'isBlocking'
+    | 'lastResult'
     | 'lastRunAt'
-    | 'passes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'testFilePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly monitoredOutput: GeneratedHtmlOutput.ObjectSet;
+    readonly verifiedOutputs: GeneratedHtmlOutput.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsecutiveFailures'
+     */
+    readonly consecutiveFailures: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +77,21 @@ export namespace StalenessTest {
     /**
      *   property status: active
      *
-     *   display name: 'FilePath'
-     */
-    readonly filePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsBlocking'
+     */
+    readonly isBlocking: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastResult'
+     */
+    readonly lastResult: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +101,21 @@ export namespace StalenessTest {
     /**
      *   property status: active
      *
-     *   display name: 'Passes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passes: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestFilePath'
+     */
+    readonly testFilePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +158,7 @@ export interface StalenessTest extends $ObjectTypeDefinition {
     strictProps: StalenessTest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StalenessTest';
-    description: 'A test artifact that verifies the generated HTML output is not stale relative to the page source.';
+    description: 'A kotoba.test-compatible test (test/kami/studio/staleness_test.cljk) that verifies the committed public/index.html matches what would be regenerated from current source and depende';
     displayName: 'Staleness Test';
     icon: {
       type: 'blueprint';
@@ -132,18 +167,30 @@ export interface StalenessTest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      monitoredOutput: $ObjectMetadata.Link<GeneratedHtmlOutput, true>;
+      verifiedOutputs: $ObjectMetadata.Link<GeneratedHtmlOutput, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsecutiveFailures'
+       */
+      consecutiveFailures: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,15 +218,21 @@ export interface StalenessTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilePath'
-       */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsBlocking'
+       */
+      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastResult'
+       */
+      lastResult: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +242,21 @@ export interface StalenessTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Passes'
+       *   display name: 'OntologyVerificationState'
        */
-      passes: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestFilePath'
+       */
+      testFilePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

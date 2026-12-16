@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagOutputStale {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildSha: {
-      displayName: 'BuildSha';
+    byteSize: {
+      displayName: 'ByteSize';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -50,7 +62,7 @@ export namespace flagOutputStale {
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -64,6 +76,18 @@ export namespace flagOutputStale {
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,14 @@ export namespace flagOutputStale {
   };
 
   /**
-   * Marks the committed HTML output as stale when the page source has been modified but not yet rebuilt.
+   * Sets the isStale property to true on a GeneratedHtmlOutput record, indicating the committed HTML no longer matches current source or dependency state.
    */
   export interface Params {
-    readonly buildSha: ActionParam.PrimitiveType<'string'>;
+    readonly byteSize: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +123,15 @@ export namespace flagOutputStale {
 
     readonly filePath: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isStale?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace flagOutputStale {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks the committed HTML output as stale when the page source has been modified but not yet rebuilt.
+     * Sets the isStale property to true on a GeneratedHtmlOutput record, indicating the committed HTML no longer matches current source or dependency state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagOutputStale.Params,
@@ -124,28 +156,32 @@ export namespace flagOutputStale {
 }
 
 /**
- * Marks the committed HTML output as stale when the page source has been modified but not yet rebuilt.
+ * Sets the isStale property to true on a GeneratedHtmlOutput record, indicating the committed HTML no longer matches current source or dependency state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildSha
+ * @param {ActionParam.PrimitiveType<"integer">} byteSize
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} filePath
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isStale]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagOutputStale extends ActionDefinition<flagOutputStale.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagOutputStale';
-    description: 'Marks the committed HTML output as stale when the page source has been modified but not yet rebuilt.';
+    description: 'Sets the isStale property to true on a GeneratedHtmlOutput record, indicating the committed HTML no longer matches current source or dependency state.';
     displayName: 'Flag Output Stale';
     modifiedEntities: {
       GeneratedHtmlOutput: {

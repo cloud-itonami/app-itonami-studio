@@ -2,8 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KamiAppCard } from './KamiAppCard.js';
-import type { GeneratedHtmlOutput } from './GeneratedHtmlOutput.js';
-import type { DependencyPin } from './DependencyPin.js';
+import type { BuildForm } from './BuildForm.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +18,39 @@ import type {
 
 export namespace StudioPageSource {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'filePath'
     | 'governanceStatus'
-    | 'isGenerated'
-    | 'language'
-    | 'lastModified'
+    | 'lastSyncedAt'
+    | 'lineCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cardEntries: $SingleLinkAccessor<KamiAppCard>;
-    readonly dependencyPins: $SingleLinkAccessor<DependencyPin>;
-    readonly generatedOutputs: GeneratedHtmlOutput.ObjectSet;
+    readonly appCards: $SingleLinkAccessor<KamiAppCard>;
+    readonly buildForms: BuildForm.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +90,27 @@ export namespace StudioPageSource {
     /**
      *   property status: active
      *
-     *   display name: 'IsGenerated'
+     *   display name: 'LastSyncedAt'
      */
-    readonly isGenerated: $PropType['boolean'] | undefined;
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'LineCount'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly lineCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,8 +153,8 @@ export interface StudioPageSource extends $ObjectTypeDefinition {
     strictProps: StudioPageSource.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StudioPageSource';
-    description: 'The Clojure source file that defines the hub page structure and the apps link table.';
-    displayName: 'Page Source';
+    description: 'The Clojure source file (src/kami/studio/ui.cljk) that defines the hub page structure, app link table, and CSS stylesheet. This is the authoritative source for page content.';
+    displayName: 'Studio Page Source';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,20 +162,31 @@ export interface StudioPageSource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cardEntries: $ObjectMetadata.Link<KamiAppCard, false>;
-      dependencyPins: $ObjectMetadata.Link<DependencyPin, false>;
-      generatedOutputs: $ObjectMetadata.Link<GeneratedHtmlOutput, true>;
+      appCards: $ObjectMetadata.Link<KamiAppCard, false>;
+      buildForms: $ObjectMetadata.Link<BuildForm, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +226,27 @@ export interface StudioPageSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGenerated'
+       *   display name: 'LastSyncedAt'
        */
-      isGenerated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'LineCount'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      lineCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

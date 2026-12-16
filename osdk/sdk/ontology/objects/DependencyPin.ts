@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StudioPageSource } from './StudioPageSource.js';
+import type { GeneratedHtmlOutput } from './GeneratedHtmlOutput.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace DependencyPin {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'depCoordinate'
-    | 'depRoot'
+    | 'depsRoot'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'gitSha'
     | 'governanceStatus'
     | 'isFloor'
-    | 'pinnedSha'
+    | 'ontologyVerificationState'
+    | 'pinnedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly guardedSource: StudioPageSource.ObjectSet;
+    readonly outputRecord: $SingleLinkAccessor<GeneratedHtmlOutput>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +59,9 @@ export namespace DependencyPin {
     /**
      *   property status: active
      *
-     *   display name: 'DepRoot'
+     *   display name: 'DepsRoot'
      */
-    readonly depRoot: $PropType['string'] | undefined;
+    readonly depsRoot: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,6 +83,12 @@ export namespace DependencyPin {
     /**
      *   property status: active
      *
+     *   display name: 'GitSha'
+     */
+    readonly gitSha: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -85,9 +101,21 @@ export namespace DependencyPin {
     /**
      *   property status: active
      *
-     *   display name: 'PinnedSha'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pinnedSha: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PinnedAt'
+     */
+    readonly pinnedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface DependencyPin extends $ObjectTypeDefinition {
     strictProps: DependencyPin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DependencyPin';
-    description: 'An explicit git-sha floor pin in deps.edn that prevents silent version drift across sibling repos.';
+    description: 'An explicit git SHA pin in deps.edn that establishes a minimum version floor for a kotoba-lang library dependency. Without a floor, tools.deps silently rides whatever a sibling nam';
     displayName: 'Dependency Pin';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface DependencyPin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      guardedSource: $ObjectMetadata.Link<StudioPageSource, true>;
+      outputRecord: $ObjectMetadata.Link<GeneratedHtmlOutput, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +200,9 @@ export interface DependencyPin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DepRoot'
+       *   display name: 'DepsRoot'
        */
-      depRoot: $PropertyDef<'string', 'nullable', 'single'>;
+      depsRoot: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,6 +224,12 @@ export interface DependencyPin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GitSha'
+       */
+      gitSha: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +242,21 @@ export interface DependencyPin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PinnedSha'
+       *   display name: 'OntologyVerificationState'
        */
-      pinnedSha: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PinnedAt'
+       */
+      pinnedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
