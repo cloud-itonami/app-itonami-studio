@@ -14,7 +14,9 @@ export {
   BuildForm,
   DependencyPin,
   GeneratedHtmlOutput,
+  RepositoryAnchor,
   KamiAppCard,
+  SekaiShushuDomain,
   StalenessTest,
   StudioPageSource,
 } from './ontology/objects.js';

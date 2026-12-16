@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StudioPageSource } from './StudioPageSource.js';
 import type { BuildForm } from './BuildForm.js';
+import type { DependencyPin } from './DependencyPin.js';
 import type { StalenessTest } from './StalenessTest.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,7 +19,9 @@ import type {
 
 export namespace GeneratedHtmlOutput {
   export type PropertyKeys =
-    | 'buildSha'
+    | 'byteSize'
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -28,22 +30,36 @@ export namespace GeneratedHtmlOutput {
     | 'generatedAt'
     | 'governanceStatus'
     | 'isStale'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly buildForms: $SingleLinkAccessor<BuildForm>;
-    readonly sourceFile: $SingleLinkAccessor<StudioPageSource>;
-    readonly stalenessTests: $SingleLinkAccessor<StalenessTest>;
+    readonly buildForm: $SingleLinkAccessor<BuildForm>;
+    readonly dependencyPins: DependencyPin.ObjectSet;
+    readonly stalenessTest: $SingleLinkAccessor<StalenessTest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildSha'
+     *   display name: 'ByteSize'
      */
-    readonly buildSha: $PropType['string'] | undefined;
+    readonly byteSize: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +111,18 @@ export namespace GeneratedHtmlOutput {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -134,7 +162,7 @@ export interface GeneratedHtmlOutput extends $ObjectTypeDefinition {
     strictProps: GeneratedHtmlOutput.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GeneratedHtmlOutput';
-    description: 'The committed static HTML document produced by the build form; must not be hand-edited.';
+    description: 'The committed static HTML artifact produced by a build form. Must not be hand-edited; regenerated from source via build.cljk.';
     displayName: 'Generated HTML Output';
     icon: {
       type: 'blueprint';
@@ -143,15 +171,15 @@ export interface GeneratedHtmlOutput extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      buildForms: $ObjectMetadata.Link<BuildForm, false>;
-      sourceFile: $ObjectMetadata.Link<StudioPageSource, false>;
-      stalenessTests: $ObjectMetadata.Link<StalenessTest, false>;
+      buildForm: $ObjectMetadata.Link<BuildForm, false>;
+      dependencyPins: $ObjectMetadata.Link<DependencyPin, true>;
+      stalenessTest: $ObjectMetadata.Link<StalenessTest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +188,21 @@ export interface GeneratedHtmlOutput extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildSha'
+       *   display name: 'ByteSize'
        */
-      buildSha: $PropertyDef<'string', 'nullable', 'single'>;
+      byteSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,6 +251,18 @@ export interface GeneratedHtmlOutput extends $ObjectTypeDefinition {
        *   display name: 'IsStale'
        */
       isStale: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

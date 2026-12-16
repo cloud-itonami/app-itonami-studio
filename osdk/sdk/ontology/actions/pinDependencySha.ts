@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace pinDependencySha {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +29,8 @@ export namespace pinDependencySha {
       nullable: false;
       type: 'string';
     };
-    depRoot: {
-      displayName: 'DepRoot';
+    depsRoot: {
+      displayName: 'DepsRoot';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,6 +53,12 @@ export namespace pinDependencySha {
       nullable: false;
       type: 'string';
     };
+    gitSha: {
+      displayName: 'GitSha';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -59,10 +71,22 @@ export namespace pinDependencySha {
       nullable: true;
       type: 'boolean';
     };
-    pinnedSha: {
-      displayName: 'PinnedSha';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    pinnedAt: {
+      displayName: 'PinnedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,14 +104,16 @@ export namespace pinDependencySha {
   };
 
   /**
-   * Records or updates an explicit git-sha floor pin for a kotoba-lang dependency to prevent silent version drift.
+   * Creates or updates a DependencyPin record establishing an explicit git SHA floor for a kotoba-lang library dependency in deps.edn.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly depCoordinate: ActionParam.PrimitiveType<'string'>;
 
-    readonly depRoot: ActionParam.PrimitiveType<'string'>;
+    readonly depsRoot: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +121,17 @@ export namespace pinDependencySha {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly gitSha: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isFloor?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pinnedSha: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pinnedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace pinDependencySha {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records or updates an explicit git-sha floor pin for a kotoba-lang dependency to prevent silent version drift.
+     * Creates or updates a DependencyPin record establishing an explicit git SHA floor for a kotoba-lang library dependency in deps.edn.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: pinDependencySha.Params,
@@ -124,28 +156,32 @@ export namespace pinDependencySha {
 }
 
 /**
- * Records or updates an explicit git-sha floor pin for a kotoba-lang dependency to prevent silent version drift.
+ * Creates or updates a DependencyPin record establishing an explicit git SHA floor for a kotoba-lang library dependency in deps.edn.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} depCoordinate
- * @param {ActionParam.PrimitiveType<"string">} depRoot
+ * @param {ActionParam.PrimitiveType<"string">} depsRoot
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} gitSha
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isFloor]
- * @param {ActionParam.PrimitiveType<"string">} pinnedSha
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [pinnedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface pinDependencySha extends ActionDefinition<pinDependencySha.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pinDependencySha';
-    description: 'Records or updates an explicit git-sha floor pin for a kotoba-lang dependency to prevent silent version drift.';
+    description: 'Creates or updates a DependencyPin record establishing an explicit git SHA floor for a kotoba-lang library dependency in deps.edn.';
     displayName: 'Pin Dependency SHA';
     modifiedEntities: {
       DependencyPin: {

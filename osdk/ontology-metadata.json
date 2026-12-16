@@ -2,7 +2,7 @@
   "actionTypes": {
     "add-app-card": {
       "apiName": "add-app-card",
-      "description": "Creates a new card entry in the hub page apps vector with a label, target URL, and optional workspace parameter.",
+      "description": "Creates a new KamiAppCard record linking an external kami-app-* editor to the hub page with a label, target URL, and optional workspace parameter.",
       "displayName": "Add App Card",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cardLabel": {
           "dataType": {
             "type": "string"
@@ -118,6 +127,33 @@
           "required": false,
           "typeClasses": []
         },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sortOrder": {
           "dataType": {
             "type": "integer"
@@ -169,7 +205,7 @@
     },
     "flag-output-stale": {
       "apiName": "flag-output-stale",
-      "description": "Marks the committed HTML output as stale when the page source has been modified but not yet rebuilt.",
+      "description": "Sets the isStale property to true on a GeneratedHtmlOutput record, indicating the committed HTML no longer matches current source or dependency state.",
       "displayName": "Flag Output Stale",
       "operations": [
         {
@@ -178,12 +214,30 @@
         }
       ],
       "parameters": {
-        "buildSha": {
+        "byteSize": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ByteSize",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildSha",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
           "required": true,
           "typeClasses": []
         },
@@ -256,7 +310,7 @@
           },
           "description": "",
           "displayName": "GeneratedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -303,6 +357,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -327,7 +399,7 @@
     },
     "mark-card-inactive": {
       "apiName": "mark-card-inactive",
-      "description": "Sets isActive to false on a card entry, removing it from the rendered hub page on next build.",
+      "description": "Sets the isActive property to false on a KamiAppCard, removing it from the rendered hub page without deleting the record.",
       "displayName": "Mark Card Inactive",
       "operations": [
         {
@@ -336,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cardLabel": {
           "dataType": {
             "type": "string"
@@ -443,6 +524,33 @@
           "required": false,
           "typeClasses": []
         },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sortOrder": {
           "dataType": {
             "type": "integer"
@@ -494,7 +602,7 @@
     },
     "pin-dependency-sha": {
       "apiName": "pin-dependency-sha",
-      "description": "Records or updates an explicit git-sha floor pin for a kotoba-lang dependency to prevent silent version drift.",
+      "description": "Creates or updates a DependencyPin record establishing an explicit git SHA floor for a kotoba-lang library dependency in deps.edn.",
       "displayName": "Pin Dependency SHA",
       "operations": [
         {
@@ -503,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -521,12 +638,12 @@
           "required": true,
           "typeClasses": []
         },
-        "depRoot": {
+        "depsRoot": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DepRoot",
+          "displayName": "DepsRoot",
           "required": true,
           "typeClasses": []
         },
@@ -574,6 +691,15 @@
               }
             }
           }
+        },
+        "gitSha": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GitSha",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -619,13 +745,31 @@
           "required": false,
           "typeClasses": []
         },
-        "pinnedSha": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PinnedSha",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pinnedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PinnedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,7 +796,7 @@
     },
     "run-staleness-test": {
       "apiName": "run-staleness-test",
-      "description": "Executes the staleness test suite and records the pass/fail result and timestamp.",
+      "description": "Executes the kotoba.test staleness test suite and records the result, updating lastRunAt, lastResult, and consecutiveFailures on the StalenessTest record.",
       "displayName": "Run Staleness Test",
       "operations": [
         {
@@ -661,6 +805,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "consecutiveFailures": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ConsecutiveFailures",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -715,15 +877,6 @@
             }
           }
         },
-        "filePath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FilePath",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -759,6 +912,24 @@
             }
           }
         },
+        "isBlocking": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBlocking",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastResult": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LastResult",
+          "required": true,
+          "typeClasses": []
+        },
         "lastRunAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,12 +939,30 @@
           "required": true,
           "typeClasses": []
         },
-        "passes": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Passes",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "testFilePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TestFilePath",
           "required": true,
           "typeClasses": []
         },
@@ -802,117 +991,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-studio under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BuildForm": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,10 +1102,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetOutput",
+          "apiName": "sourceRecord",
+          "cardinality": "ONE",
+          "displayName": "sourceRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.StudioPageSource.source-feeds-build-form.BuildForm",
+          "objectTypeApiName": "StudioPageSource",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "outputRecords",
           "cardinality": "MANY",
-          "displayName": "targetOutput",
-          "linkTypeRid": "ri.BuildForm.build-form-targets-output.GeneratedHtmlOutput",
+          "displayName": "outputRecords",
+          "linkTypeRid": "ri.BuildForm.build-form-produces-output.GeneratedHtmlOutput",
           "objectTypeApiName": "GeneratedHtmlOutput",
           "status": "ACTIVE"
         }
@@ -933,7 +1123,7 @@
         "aliases": [],
         "apiName": "BuildForm",
         "datasources": [],
-        "description": "A Clojure build form that produces the generated HTML output from the page source.",
+        "description": "A Clojure build form defined in build.cljk that produces the committed public/index.html from the page source. Each form specifies an output target and rendering function.",
         "displayName": "Build Form",
         "icon": {
           "color": "#2D72D2",
@@ -943,6 +1133,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BuildForm.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -991,12 +1193,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filePath": {
+          "formName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FilePath",
-            "rid": "ri.BuildForm.filePath",
+            "displayName": "FormName",
+            "rid": "ri.BuildForm.formName",
             "status": {
               "type": "active"
             },
@@ -1015,24 +1217,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invocationCount": {
+          "isCommitted": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "InvocationCount",
-            "rid": "ri.BuildForm.invocationCount",
+            "displayName": "IsCommitted",
+            "rid": "ri.BuildForm.isCommitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outputTarget": {
+          "lastRunAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastRunAt",
+            "rid": "ri.BuildForm.lastRunAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutputTarget",
-            "rid": "ri.BuildForm.outputTarget",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BuildForm.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outputPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutputPath",
+            "rid": "ri.BuildForm.outputPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderFunction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RenderFunction",
+            "rid": "ri.BuildForm.renderFunction",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BuildForm.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1073,7 +1323,7 @@
     "DependencyPin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1082,11 +1332,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "guardedSource",
-          "cardinality": "MANY",
-          "displayName": "guardedSource",
-          "linkTypeRid": "ri.DependencyPin.dependency-pin-guards-source.StudioPageSource",
-          "objectTypeApiName": "StudioPageSource",
+          "apiName": "outputRecord",
+          "cardinality": "ONE",
+          "displayName": "outputRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GeneratedHtmlOutput.output-depends-on-pin.DependencyPin",
+          "objectTypeApiName": "GeneratedHtmlOutput",
           "status": "ACTIVE"
         }
       ],
@@ -1094,7 +1345,7 @@
         "aliases": [],
         "apiName": "DependencyPin",
         "datasources": [],
-        "description": "An explicit git-sha floor pin in deps.edn that prevents silent version drift across sibling repos.",
+        "description": "An explicit git SHA pin in deps.edn that establishes a minimum version floor for a kotoba-lang library dependency. Without a floor, tools.deps silently rides whatever a sibling nam",
         "displayName": "Dependency Pin",
         "icon": {
           "color": "#2D72D2",
@@ -1104,6 +1355,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DependencyPin.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1128,12 +1391,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "depRoot": {
+          "depsRoot": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DepRoot",
-            "rid": "ri.DependencyPin.depRoot",
+            "displayName": "DepsRoot",
+            "rid": "ri.DependencyPin.depsRoot",
             "status": {
               "type": "active"
             },
@@ -1176,6 +1439,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gitSha": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GitSha",
+            "rid": "ri.DependencyPin.gitSha",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1200,12 +1475,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pinnedSha": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PinnedSha",
-            "rid": "ri.DependencyPin.pinnedSha",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DependencyPin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pinnedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PinnedAt",
+            "rid": "ri.DependencyPin.pinnedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DependencyPin.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1246,7 +1545,7 @@
     "GeneratedHtmlOutput": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1255,29 +1554,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceFile",
+          "apiName": "buildForm",
           "cardinality": "ONE",
-          "displayName": "sourceFile",
+          "displayName": "buildForm",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StudioPageSource.source-produces-output.GeneratedHtmlOutput",
-          "objectTypeApiName": "StudioPageSource",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "buildForms",
-          "cardinality": "ONE",
-          "displayName": "buildForms",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BuildForm.build-form-targets-output.GeneratedHtmlOutput",
+          "linkTypeRid": "ri.BuildForm.build-form-produces-output.GeneratedHtmlOutput",
           "objectTypeApiName": "BuildForm",
           "status": "ACTIVE"
         },
         {
-          "apiName": "stalenessTests",
+          "apiName": "dependencyPins",
+          "cardinality": "MANY",
+          "displayName": "dependencyPins",
+          "linkTypeRid": "ri.GeneratedHtmlOutput.output-depends-on-pin.DependencyPin",
+          "objectTypeApiName": "DependencyPin",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "stalenessTest",
           "cardinality": "ONE",
-          "displayName": "stalenessTests",
+          "displayName": "stalenessTest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StalenessTest.staleness-test-monitors-output.GeneratedHtmlOutput",
+          "linkTypeRid": "ri.StalenessTest.staleness-test-verifies-output.GeneratedHtmlOutput",
           "objectTypeApiName": "StalenessTest",
           "status": "ACTIVE"
         }
@@ -1286,7 +1584,7 @@
         "aliases": [],
         "apiName": "GeneratedHtmlOutput",
         "datasources": [],
-        "description": "The committed static HTML document produced by the build form; must not be hand-edited.",
+        "description": "The committed static HTML artifact produced by a build form. Must not be hand-edited; regenerated from source via build.cljk.",
         "displayName": "Generated HTML Output",
         "icon": {
           "color": "#2D72D2",
@@ -1296,12 +1594,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildSha": {
+          "byteSize": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ByteSize",
+            "rid": "ri.GeneratedHtmlOutput.byteSize",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildSha",
-            "rid": "ri.GeneratedHtmlOutput.buildSha",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GeneratedHtmlOutput.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.GeneratedHtmlOutput.contentDigest",
             "status": {
               "type": "active"
             },
@@ -1404,6 +1726,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GeneratedHtmlOutput.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GeneratedHtmlOutput.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1438,7 +1784,7 @@
     "KamiAppCard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1447,11 +1793,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceFile",
+          "apiName": "sourceRecords",
           "cardinality": "MANY",
-          "displayName": "sourceFile",
+          "displayName": "sourceRecords",
           "linkTypeRid": "ri.KamiAppCard.card-belongs-to-source.StudioPageSource",
           "objectTypeApiName": "StudioPageSource",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-studio-hub-to-repository-anchor.KamiAppCard",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-studio-hub-to-canonical-parent.KamiAppCard",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1459,8 +1823,8 @@
         "aliases": [],
         "apiName": "KamiAppCard",
         "datasources": [],
-        "description": "A single card entry in the hub page link table, representing one of the kami-app editors or a workspace variant.",
-        "displayName": "App Card",
+        "description": "A link-out card on the Kami Studio hub page pointing to one of the six kami-app-* 3D editors (Modeler, Animator, BIM Editor, CAD, Sculpt, Amenominaka). Vehicle Physics is not a sep",
+        "displayName": "Kami App Card",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1469,6 +1833,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KamiAppCard.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cardLabel": {
             "dataType": {
               "type": "string"
@@ -1553,6 +1929,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.KamiAppCard.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KamiAppCard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KamiAppCard.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sortOrder": {
             "dataType": {
               "type": "integer"
@@ -1623,7 +2035,7 @@
     "StalenessTest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1632,10 +2044,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "monitoredOutput",
+          "apiName": "verifiedOutputs",
           "cardinality": "MANY",
-          "displayName": "monitoredOutput",
-          "linkTypeRid": "ri.StalenessTest.staleness-test-monitors-output.GeneratedHtmlOutput",
+          "displayName": "verifiedOutputs",
+          "linkTypeRid": "ri.StalenessTest.staleness-test-verifies-output.GeneratedHtmlOutput",
           "objectTypeApiName": "GeneratedHtmlOutput",
           "status": "ACTIVE"
         }
@@ -1644,7 +2056,7 @@
         "aliases": [],
         "apiName": "StalenessTest",
         "datasources": [],
-        "description": "A test artifact that verifies the generated HTML output is not stale relative to the page source.",
+        "description": "A kotoba.test-compatible test (test/kami/studio/staleness_test.cljk) that verifies the committed public/index.html matches what would be regenerated from current source and depende",
         "displayName": "Staleness Test",
         "icon": {
           "color": "#2D72D2",
@@ -1654,6 +2066,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StalenessTest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consecutiveFailures": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ConsecutiveFailures",
+            "rid": "ri.StalenessTest.consecutiveFailures",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1702,24 +2138,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FilePath",
-            "rid": "ri.StalenessTest.filePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.StalenessTest.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isBlocking": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBlocking",
+            "rid": "ri.StalenessTest.isBlocking",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastResult": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LastResult",
+            "rid": "ri.StalenessTest.lastResult",
             "status": {
               "type": "active"
             },
@@ -1738,12 +2186,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passes": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Passes",
-            "rid": "ri.StalenessTest.passes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StalenessTest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StalenessTest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testFilePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TestFilePath",
+            "rid": "ri.StalenessTest.testFilePath",
             "status": {
               "type": "active"
             },
@@ -1784,7 +2256,7 @@
     "StudioPageSource": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1793,29 +2265,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "cardEntries",
+          "apiName": "appCards",
           "cardinality": "ONE",
-          "displayName": "cardEntries",
+          "displayName": "appCards",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.KamiAppCard.card-belongs-to-source.StudioPageSource",
           "objectTypeApiName": "KamiAppCard",
           "status": "ACTIVE"
         },
         {
-          "apiName": "generatedOutputs",
+          "apiName": "buildForms",
           "cardinality": "MANY",
-          "displayName": "generatedOutputs",
-          "linkTypeRid": "ri.StudioPageSource.source-produces-output.GeneratedHtmlOutput",
-          "objectTypeApiName": "GeneratedHtmlOutput",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "dependencyPins",
-          "cardinality": "ONE",
-          "displayName": "dependencyPins",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DependencyPin.dependency-pin-guards-source.StudioPageSource",
-          "objectTypeApiName": "DependencyPin",
+          "displayName": "buildForms",
+          "linkTypeRid": "ri.StudioPageSource.source-feeds-build-form.BuildForm",
+          "objectTypeApiName": "BuildForm",
           "status": "ACTIVE"
         }
       ],
@@ -1823,8 +2286,8 @@
         "aliases": [],
         "apiName": "StudioPageSource",
         "datasources": [],
-        "description": "The Clojure source file that defines the hub page structure and the apps link table.",
-        "displayName": "Page Source",
+        "description": "The Clojure source file (src/kami/studio/ui.cljk) that defines the hub page structure, app link table, and CSS stylesheet. This is the authoritative source for page content.",
+        "displayName": "Studio Page Source",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1833,6 +2296,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StudioPageSource.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.StudioPageSource.contentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1905,36 +2392,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGenerated": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsGenerated",
-            "rid": "ri.StudioPageSource.isGenerated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "language": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Language",
-            "rid": "ri.StudioPageSource.language",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastModified": {
+          "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModified",
-            "rid": "ri.StudioPageSource.lastModified",
+            "displayName": "LastSyncedAt",
+            "rid": "ri.StudioPageSource.lastSyncedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lineCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "LineCount",
+            "rid": "ri.StudioPageSource.lineCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StudioPageSource.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StudioPageSource.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1971,54 +2470,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiStudioHubGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiStudioHubGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-studio-hub-to-repository-anchor.KamiAppCard",
+          "objectTypeApiName": "KamiAppCard",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiStudioHubDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiStudioHubDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-studio-hub-to-canonical-parent.KamiAppCard",
+          "objectTypeApiName": "KamiAppCard",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiStudio",
-    "description": "Models the static link-out landing page that catalogs the separate kami-app 3D editors, their build pipeline, and the committed HTML output.",
+    "description": "Governed ontology for the Kami Studio static hub page, tracking app cards, build forms, dependency pins, generated HTML output, and staleness tests that ensure the committed public/index.html stays in",
     "displayName": "Kami Studio Hub Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-studio-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

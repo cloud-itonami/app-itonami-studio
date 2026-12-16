@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-studio under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objKamiAppCard = defineObject({
   apiName: "KamiAppCard",
-  displayName: "App Card",
-  pluralDisplayName: "App Cards",
-  description: "A single card entry in the hub page link table, representing one of the kami-app editors or a workspace variant.",
+  displayName: "Kami App Card",
+  pluralDisplayName: "Kami App Cards",
+  description: "A link-out card on the Kami Studio hub page pointing to one of the six kami-app-* 3D editors (Modeler, Animator, BIM Editor, CAD, Sculpt, Amenominaka). Vehicle Physics is not a sep",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,10 +139,14 @@ export const objKamiAppCard = defineObject({
     workspaceParam: str(),
     isActive: bool(),
     sortOrder: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,45 +154,25 @@ export const objKamiAppCard = defineObject({
 
 export const objStudioPageSource = defineObject({
   apiName: "StudioPageSource",
-  displayName: "Page Source",
-  pluralDisplayName: "Page Sources",
-  description: "The Clojure source file that defines the hub page structure and the apps link table.",
+  displayName: "Studio Page Source",
+  pluralDisplayName: "Studio Page Sources",
+  description: "The Clojure source file (src/kami/studio/ui.cljk) that defines the hub page structure, app link table, and CSS stylesheet. This is the authoritative source for page content.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     filePath: str(),
-    language: str(),
-    lastModified: ts(),
-    isGenerated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGeneratedHtmlOutput = defineObject({
-  apiName: "GeneratedHtmlOutput",
-  displayName: "Generated HTML Output",
-  pluralDisplayName: "Generated HTML Outputs",
-  description: "The committed static HTML document produced by the build form; must not be hand-edited.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    filePath: str(),
-    buildSha: str(),
-    generatedAt: ts(),
-    isStale: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    contentDigest: str(),
+    lineCount: int(),
+    lastSyncedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,19 +182,51 @@ export const objBuildForm = defineObject({
   apiName: "BuildForm",
   displayName: "Build Form",
   pluralDisplayName: "Build Forms",
-  description: "A Clojure build form that produces the generated HTML output from the page source.",
+  description: "A Clojure build form defined in build.cljk that produces the committed public/index.html from the page source. Each form specifies an output target and rendering function.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    formName: str(),
+    outputPath: str(),
+    renderFunction: str(),
+    isCommitted: bool(),
+    lastRunAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGeneratedHtmlOutput = defineObject({
+  apiName: "GeneratedHtmlOutput",
+  displayName: "Generated HTML Output",
+  pluralDisplayName: "Generated HTML Outputs",
+  description: "The committed static HTML artifact produced by a build form. Must not be hand-edited; regenerated from source via build.cljk.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     filePath: str(),
-    outputTarget: str(),
-    invocationCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    contentDigest: str(),
+    byteSize: int(),
+    isStale: bool(),
+    generatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +236,24 @@ export const objDependencyPin = defineObject({
   apiName: "DependencyPin",
   displayName: "Dependency Pin",
   pluralDisplayName: "Dependency Pins",
-  description: "An explicit git-sha floor pin in deps.edn that prevents silent version drift across sibling repos.",
+  description: "An explicit git SHA pin in deps.edn that establishes a minimum version floor for a kotoba-lang library dependency. Without a floor, tools.deps silently rides whatever a sibling nam",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     depCoordinate: str(),
-    pinnedSha: str(),
-    depRoot: str(),
+    gitSha: str(),
+    depsRoot: str(),
     isFloor: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    pinnedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,19 +263,24 @@ export const objStalenessTest = defineObject({
   apiName: "StalenessTest",
   displayName: "Staleness Test",
   pluralDisplayName: "Staleness Tests",
-  description: "A test artifact that verifies the generated HTML output is not stale relative to the page source.",
+  description: "A kotoba.test-compatible test (test/kami/studio/staleness_test.cljk) that verifies the committed public/index.html matches what would be regenerated from current source and depende",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    filePath: str(),
-    passes: bool(),
+    testFilePath: str(),
     lastRunAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastResult: str(),
+    consecutiveFailures: int(),
+    isBlocking: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -222,60 +291,28 @@ export const linkCardBelongsToSource = defineLink({
   one: {
     object: objKamiAppCard,
     metadata: {
-      apiName: "sourceFile",
-      displayName: "sourceFile",
-      pluralDisplayName: "sourceFile",
+      apiName: "sourceRecords",
+      displayName: "sourceRecords",
+      pluralDisplayName: "sourceRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objStudioPageSource,
     metadata: {
-      apiName: "cardEntries",
-      displayName: "cardEntries",
-      pluralDisplayName: "cardEntries",
+      apiName: "appCards",
+      displayName: "appCards",
+      pluralDisplayName: "appCards",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSourceProducesOutput = defineLink({
-  apiName: "sourceProducesOutput",
+export const linkSourceFeedsBuildForm = defineLink({
+  apiName: "sourceFeedsBuildForm",
   one: {
     object: objStudioPageSource,
-    metadata: {
-      apiName: "generatedOutputs",
-      displayName: "generatedOutputs",
-      pluralDisplayName: "generatedOutputs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGeneratedHtmlOutput,
-    metadata: {
-      apiName: "sourceFile",
-      displayName: "sourceFile",
-      pluralDisplayName: "sourceFile",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkBuildFormTargetsOutput = defineLink({
-  apiName: "buildFormTargetsOutput",
-  one: {
-    object: objBuildForm,
-    metadata: {
-      apiName: "targetOutput",
-      displayName: "targetOutput",
-      pluralDisplayName: "targetOutput",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGeneratedHtmlOutput,
     metadata: {
       apiName: "buildForms",
       displayName: "buildForms",
@@ -283,45 +320,45 @@ export const linkBuildFormTargetsOutput = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objBuildForm,
+    metadata: {
+      apiName: "sourceRecord",
+      displayName: "sourceRecord",
+      pluralDisplayName: "sourceRecord",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkStalenessTestMonitorsOutput = defineLink({
-  apiName: "stalenessTestMonitorsOutput",
+export const linkBuildFormProducesOutput = defineLink({
+  apiName: "buildFormProducesOutput",
   one: {
-    object: objStalenessTest,
+    object: objBuildForm,
     metadata: {
-      apiName: "monitoredOutput",
-      displayName: "monitoredOutput",
-      pluralDisplayName: "monitoredOutput",
+      apiName: "outputRecords",
+      displayName: "outputRecords",
+      pluralDisplayName: "outputRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGeneratedHtmlOutput,
     metadata: {
-      apiName: "stalenessTests",
-      displayName: "stalenessTests",
-      pluralDisplayName: "stalenessTests",
+      apiName: "buildForm",
+      displayName: "buildForm",
+      pluralDisplayName: "buildForm",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDependencyPinGuardsSource = defineLink({
-  apiName: "dependencyPinGuardsSource",
+export const linkOutputDependsOnPin = defineLink({
+  apiName: "outputDependsOnPin",
   one: {
-    object: objDependencyPin,
-    metadata: {
-      apiName: "guardedSource",
-      displayName: "guardedSource",
-      pluralDisplayName: "guardedSource",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objStudioPageSource,
+    object: objGeneratedHtmlOutput,
     metadata: {
       apiName: "dependencyPins",
       displayName: "dependencyPins",
@@ -329,14 +366,92 @@ export const linkDependencyPinGuardsSource = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objDependencyPin,
+    metadata: {
+      apiName: "outputRecord",
+      displayName: "outputRecord",
+      pluralDisplayName: "outputRecord",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkStalenessTestVerifiesOutput = defineLink({
+  apiName: "stalenessTestVerifiesOutput",
+  one: {
+    object: objStalenessTest,
+    metadata: {
+      apiName: "verifiedOutputs",
+      displayName: "verifiedOutputs",
+      pluralDisplayName: "verifiedOutputs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGeneratedHtmlOutput,
+    metadata: {
+      apiName: "stalenessTest",
+      displayName: "stalenessTest",
+      pluralDisplayName: "stalenessTest",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kamiStudioHubToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiStudioHubGovernedRecords",
+      displayName: "kamiStudioHubGovernedRecords",
+      pluralDisplayName: "kamiStudioHubGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKamiAppCard,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kamiStudioHubToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiStudioHubDomainItems",
+      displayName: "kamiStudioHubDomainItems",
+      pluralDisplayName: "kamiStudioHubDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKamiAppCard,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionAddAppCard = defineCreateObjectAction({
   objectType: objKamiAppCard,
   apiName: "add-app-card",
   displayName: "Add App Card",
-  description: "Creates a new card entry in the hub page apps vector with a label, target URL, and optional workspace parameter.",
+  description: "Creates a new KamiAppCard record linking an external kami-app-* editor to the hub page with a label, target URL, and optional workspace parameter.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -355,7 +470,7 @@ export const actionMarkCardInactive = defineCreateObjectAction({
   objectType: objKamiAppCard,
   apiName: "mark-card-inactive",
   displayName: "Mark Card Inactive",
-  description: "Sets isActive to false on a card entry, removing it from the rendered hub page on next build.",
+  description: "Sets the isActive property to false on a KamiAppCard, removing it from the rendered hub page without deleting the record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -370,17 +485,36 @@ export const actionMarkCardInactive = defineCreateObjectAction({
   },
 });
 
+export const actionPinDependencySha = defineCreateObjectAction({
+  objectType: objDependencyPin,
+  apiName: "pin-dependency-sha",
+  displayName: "Pin Dependency SHA",
+  description: "Creates or updates a DependencyPin record establishing an explicit git SHA floor for a kotoba-lang library dependency in deps.edn.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    depCoordinate: reqStr(),
+    gitSha: reqStr(),
+    depsRoot: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionFlagOutputStale = defineCreateObjectAction({
   objectType: objGeneratedHtmlOutput,
   apiName: "flag-output-stale",
   displayName: "Flag Output Stale",
-  description: "Marks the committed HTML output as stale when the page source has been modified but not yet rebuilt.",
+  description: "Sets the isStale property to true on a GeneratedHtmlOutput record, indicating the committed HTML no longer matches current source or dependency state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     filePath: reqStr(),
-    buildSha: reqStr(),
-    generatedAt: reqTs(),
+    contentDigest: reqStr(),
+    byteSize: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -393,32 +527,13 @@ export const actionRunStalenessTest = defineCreateObjectAction({
   objectType: objStalenessTest,
   apiName: "run-staleness-test",
   displayName: "Run Staleness Test",
-  description: "Executes the staleness test suite and records the pass/fail result and timestamp.",
+  description: "Executes the kotoba.test staleness test suite and records the result, updating lastRunAt, lastResult, and consecutiveFailures on the StalenessTest record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    filePath: reqStr(),
-    passes: reqBool(),
+    testFilePath: reqStr(),
     lastRunAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPinDependencySha = defineCreateObjectAction({
-  objectType: objDependencyPin,
-  apiName: "pin-dependency-sha",
-  displayName: "Pin Dependency SHA",
-  description: "Records or updates an explicit git-sha floor pin for a kotoba-lang dependency to prevent silent version drift.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    depCoordinate: reqStr(),
-    pinnedSha: reqStr(),
-    depRoot: reqStr(),
+    lastResult: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

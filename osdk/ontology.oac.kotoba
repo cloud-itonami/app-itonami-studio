@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-studio")
   (:iri-base "https://itonami.cloud/ns/kami-studio-hub#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kami-studio-hub/KamiAppCard
     (:extends [:kotoba/Resource])
-    (:implements [:kami-studio-hub/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-studio-hub/entityId)
-    (:required [:kami-studio-hub/entityId :kami-studio-hub/cardLabel :kami-studio-hub/targetUrl :kami-studio-hub/workspaceParam :kami-studio-hub/isActive :kami-studio-hub/sortOrder])
-    (:invariant "Every KamiAppCard with isActive=true must have a unique targetUrl; no two active cards may resolve to the same editor endpoint.")
-    (:meaning "Governs the set of valid KamiAppCard entries and enforces that no duplicate targetUrl values exist within the apps vector."))
+    (:required [:kami-studio-hub/entityId :kami-studio-hub/cardLabel :kami-studio-hub/targetUrl :kami-studio-hub/workspaceParam :kami-studio-hub/isActive :kami-studio-hub/sortOrder :kami-studio-hub/lastModifiedAt])
+    (:invariant "Every KamiAppCard must have a unique cardLabel and a targetUrl matching the pattern kotoba-lang.github.io/kami-app-*. Vehicle Physics must n")
+    (:meaning "Governed registry of hub page link-out cards"))
 
   (class :kami-studio-hub/StudioPageSource
     (:extends [:kotoba/Resource])
-    (:implements [:kami-studio-hub/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-studio-hub/entityId)
-    (:required [:kami-studio-hub/entityId :kami-studio-hub/filePath :kami-studio-hub/language :kami-studio-hub/lastModified :kami-studio-hub/isGenerated])
-    (:invariant "If any StudioPageSource linked to a GeneratedHtmlOutput has a lastModified timestamp newer than the output's generatedAt, the output must be")
-    (:meaning "Ensures the committed GeneratedHtmlOutput is never stale relative to StudioPageSource."))
-
-  (class :kami-studio-hub/GeneratedHtmlOutput
-    (:extends [:kotoba/Resource])
-    (:implements [:kami-studio-hub/DomainGovernedArtifact])
-    (:primary-key :kami-studio-hub/entityId)
-    (:required [:kami-studio-hub/entityId :kami-studio-hub/filePath :kami-studio-hub/buildSha :kami-studio-hub/generatedAt :kami-studio-hub/isStale])
-    (:invariant "Two consecutive BuildForm invocations with identical StudioPageSource content must yield byte-identical GeneratedHtmlOutput.")
-    (:meaning "Guarantees that BuildForm invocations produce deterministic output for a given source state."))
+    (:required [:kami-studio-hub/entityId :kami-studio-hub/filePath :kami-studio-hub/contentDigest :kami-studio-hub/lineCount :kami-studio-hub/lastSyncedAt])
+    (:invariant "A GeneratedHtmlOutput must not be hand-edited; its contentDigest must match the digest produced by the BuildForm that references its StudioP")
+    (:meaning "Source-to-output build governance"))
 
   (class :kami-studio-hub/BuildForm
     (:extends [:kotoba/Resource])
-    (:implements [:kami-studio-hub/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-studio-hub/entityId)
-    (:required [:kami-studio-hub/entityId :kami-studio-hub/filePath :kami-studio-hub/outputTarget :kami-studio-hub/invocationCount])
-    (:invariant "Every DependencyPin with isFloor=true must have a pinnedSha that is a valid 40-character hex string; no pin may be empty or null.")
-    (:meaning "Prevents silent dependency drift by requiring explicit SHA floors in DependencyPin records."))
+    (:required [:kami-studio-hub/entityId :kami-studio-hub/formName :kami-studio-hub/outputPath :kami-studio-hub/renderFunction :kami-studio-hub/isCommitted :kami-studio-hub/lastRunAt])
+    (:invariant "Every DependencyPin must carry an explicit gitSha; tools.deps resolves to the newest SHA shown, so without a floor the build silently rides")
+    (:meaning "Explicit minimum version pinning"))
+
+  (class :kami-studio-hub/GeneratedHtmlOutput
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-studio-hub/entityId)
+    (:required [:kami-studio-hub/entityId :kami-studio-hub/filePath :kami-studio-hub/contentDigest :kami-studio-hub/byteSize :kami-studio-hub/isStale :kami-studio-hub/generatedAt])
+    (:invariant "A StalenessTest with isBlocking=true must pass before any BuildForm can produce a new GeneratedHtmlOutput; consecutiveFailures > 0 escalates")
+    (:meaning "CI-blocking freshness verification"))
 
   (class :kami-studio-hub/DependencyPin
     (:extends [:kotoba/Resource])
-    (:implements [:kami-studio-hub/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-studio-hub/entityId)
-    (:required [:kami-studio-hub/entityId :kami-studio-hub/depCoordinate :kami-studio-hub/pinnedSha :kami-studio-hub/depRoot :kami-studio-hub/isFloor])
-    (:invariant "For each GeneratedHtmlOutput, there must exist at least one StalenessTest linked via stalenessTestMonitorsOutput whose lastRunAt is within t")
-    (:meaning "Ensures every GeneratedHtmlOutput is monitored by at least one StalenessTest."))
+    (:required [:kami-studio-hub/entityId :kami-studio-hub/depCoordinate :kami-studio-hub/gitSha :kami-studio-hub/depsRoot :kami-studio-hub/isFloor :kami-studio-hub/pinnedAt])
+    (:invariant "Only StudioPageSource records of type 'src/kami/studio/ui.cljk' are authoritative; no other source file may define the apps link table or pa")
+    (:meaning "Single source of truth for hub page content"))
 
   (class :kami-studio-hub/StalenessTest
     (:extends [:kotoba/Resource])
-    (:implements [:kami-studio-hub/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-studio-hub/entityId)
-    (:required [:kami-studio-hub/entityId :kami-studio-hub/filePath :kami-studio-hub/passes :kami-studio-hub/lastRunAt])
+    (:required [:kami-studio-hub/entityId :kami-studio-hub/testFilePath :kami-studio-hub/lastRunAt :kami-studio-hub/lastResult :kami-studio-hub/consecutiveFailures :kami-studio-hub/isBlocking])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A test artifact that verifies the generated HTML output is not stale relative to the page source."))
+    (:meaning "A kotoba.test-compatible test (test/kami/studio/staleness_test.cljk) that verifies the committed public/index.html matches what would be regenerated from current source and depende"))
 
   (relation :kami-studio-hub/cardBelongsToSource
     (:from :kami-studio-hub/KamiAppCard)
     (:to :kami-studio-hub/StudioPageSource)
     (:foreign-key :kami-studio-hub/entityId))
 
-  (relation :kami-studio-hub/sourceProducesOutput
+  (relation :kami-studio-hub/sourceFeedsBuildForm
     (:from :kami-studio-hub/StudioPageSource)
-    (:to :kami-studio-hub/GeneratedHtmlOutput)
+    (:to :kami-studio-hub/BuildForm)
     (:foreign-key :kami-studio-hub/entityId))
 
-  (relation :kami-studio-hub/buildFormTargetsOutput
+  (relation :kami-studio-hub/buildFormProducesOutput
     (:from :kami-studio-hub/BuildForm)
     (:to :kami-studio-hub/GeneratedHtmlOutput)
     (:foreign-key :kami-studio-hub/entityId))
 
-  (relation :kami-studio-hub/stalenessTestMonitorsOutput
+  (relation :kami-studio-hub/outputDependsOnPin
+    (:from :kami-studio-hub/GeneratedHtmlOutput)
+    (:to :kami-studio-hub/DependencyPin)
+    (:foreign-key :kami-studio-hub/entityId))
+
+  (relation :kami-studio-hub/stalenessTestVerifiesOutput
     (:from :kami-studio-hub/StalenessTest)
     (:to :kami-studio-hub/GeneratedHtmlOutput)
     (:foreign-key :kami-studio-hub/entityId))
 
-  (relation :kami-studio-hub/dependencyPinGuardsSource
-    (:from :kami-studio-hub/DependencyPin)
-    (:to :kami-studio-hub/StudioPageSource)
-    (:foreign-key :kami-studio-hub/entityId))
+  (cross-relation :kami-studio-hub/kamiStudioHubToRepositoryAnchor
+    (:from :kami-studio-hub/KamiAppCard)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kami-studio-hub/repositoryAnchorId))
+
+  (cross-relation :kami-studio-hub/kamiStudioHubToCanonicalParent
+    (:from :kami-studio-hub/KamiAppCard)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kami-studio-hub/canonicalTargetId))
 
   (action :kami-studio-hub/add-app-card
     (:target :kami-studio-hub/KamiAppCard)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new card entry in the hub page apps vector with a label, target URL, and optional workspace parameter."))
+    (:meaning "Creates a new KamiAppCard record linking an external kami-app-* editor to the hub page with a label, target URL, and optional workspace parameter."))
 
   (action :kami-studio-hub/mark-card-inactive
     (:target :kami-studio-hub/KamiAppCard)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to false on a card entry, removing it from the rendered hub page on next build."))
-
-  (action :kami-studio-hub/flag-output-stale
-    (:target :kami-studio-hub/GeneratedHtmlOutput)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks the committed HTML output as stale when the page source has been modified but not yet rebuilt."))
-
-  (action :kami-studio-hub/run-staleness-test
-    (:target :kami-studio-hub/StalenessTest)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Executes the staleness test suite and records the pass/fail result and timestamp."))
+    (:meaning "Sets the isActive property to false on a KamiAppCard, removing it from the rendered hub page without deleting the record."))
 
   (action :kami-studio-hub/pin-dependency-sha
     (:target :kami-studio-hub/DependencyPin)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records or updates an explicit git-sha floor pin for a kotoba-lang dependency to prevent silent version drift."))
+    (:meaning "Creates or updates a DependencyPin record establishing an explicit git SHA floor for a kotoba-lang library dependency in deps.edn."))
+
+  (action :kami-studio-hub/flag-output-stale
+    (:target :kami-studio-hub/GeneratedHtmlOutput)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the isStale property to true on a GeneratedHtmlOutput record, indicating the committed HTML no longer matches current source or dependency state."))
+
+  (action :kami-studio-hub/run-staleness-test
+    (:target :kami-studio-hub/StalenessTest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the kotoba.test staleness test suite and records the result, updating lastRunAt, lastResult, and consecutiveFailures on the StalenessTest record."))
 
 )
